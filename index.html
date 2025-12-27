@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>10-Finger-System</title>
+</head>
+<body>
+    <h1>10-Finger-System</h1>
+    <p>Klicke hier, um die Übungen zu starten:</p>
+    <a href="https://www.10fingersystem.com/" target="_blank">10-Finger-System lernen</a>
+</body>
+</html>
+    <meta charset="UTF-8">
+    <title>10-Finger-System</title>
+    <style>
+        body {
+            background-color: black; /* Hintergrund schwarz */
+            color: white;           /* Text weiß */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        a {
+            color: #00ffff;         /* Link in hellblau */
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>10-Finger-System</h1>
+    <p>Klicke hier, um die Übungen zu starten:</p>
+    <a href="https://www.10fingersystem.com/" target="_blank">10-Finger-System lernen</a>
+</body
+</html>
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Sonil's 10-Finger-System</title>
+    <style>
+        body {
+            background-color: black; /* Hintergrund schwarz */
+            color: white;            /* Text weiß */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            font-size: 48px;         /* Große Überschrift */
+            margin-bottom: 20px;
+        }
+        a {
+            color: #00ffff;          /* Link hellblau */
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Sonil's Website</h1>
+    <p>Klicke hier, um die 10-Finger-System Übungen zu starten:</p>
+    <a href="https://www.10fingersystem.com/" target="_blank">10-Finger-System lernen</a>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Sonil's 10-Finger-System</title>
+    <style>
+        body {
+            background-color: black;
+            color: rgb(13, 193, 73);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        #exercise {
+            font-size: 20px;
+            margin: 20px auto;
+            width: 80%;
+            text-align: left;
+            background-color: #111;
+            padding: 20px;
+            border-radius: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+        input, select, button {
+            font-size: 18px;
+            padding: 10px;
+            margin: 10px;
+        }
+        #userInput {
+            width: 80%;
+        }
+        #timer {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+        #feedback {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Sonil's Website</h1>
+
+    <p>Wähle die Trainingszeit:</p>
+    <select id="timeSelect">
+        <option value="1">1 Minute</option>
+        <option value="2">2 Minuten</option>
+        <option value="3">3 Minuten</option>
+        <option value="4">4 Minuten</option>
+        <option value="5">5 Minuten</option>
+        <option value="6">6 Minuten</option>
+        <option value="7">7 Minuten</option>
+        <option value="8">8 Minuten</option>
+        <option value="9">9 Minuten</option>
+        <option value="10">10 Minuten</option>
+    </select>
+    <br>
+    <button onclick="startExercise()">Start Training</button>
+
+    <div id="timer"></div>
+    <div id="exercise"></div>
+    <input type="text" id="userInput" placeholder="Tippe hier..." disabled>
+    <div id="feedback"></div>
+
+    <script>
+        const exerciseEl = document.getElementById("exercise");
+        const inputEl = document.getElementById("userInput");
+        const feedbackEl = document.getElementById("feedback");
+        const timerEl = document.getElementById("timer");
+        const timeSelect = document.getElementById("timeSelect");
+
+        // Beispieltext für lange Übung
+        const longText = `Dies ist ein langer Übungstext für das 10-Finger-System. 
+Tippe jeden Buchstaben korrekt, ohne auf die Tastatur zu schauen. 
+Der Text kann beliebig lang sein und dient dazu, die Fingerkoordination zu trainieren.
+Je länger du übst, desto besser wird deine Geschwindigkeit und Genauigkeit. 
+Achte darauf, Fehler zu vermeiden und konzentriert zu bleiben. 
+Viel Erfolg beim Tippen!`;
+
+        let totalTime = 0;
+        let timeLeft = 0;
+        let timer;
+
+        function startExercise() {
+            const minutes = parseInt(timeSelect.value);
+            totalTime = minutes * 60; // Sekunden
+            timeLeft = totalTime;
+            exerciseEl.textContent = longText;
+            inputEl.value = "";
+            inputEl.disabled = false;
+            inputEl.focus();
+            feedbackEl.textContent = "";
+            clearInterval(timer);
+            updateTimer();
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    endExercise();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const min = Math.floor(timeLeft / 60);
+            const sec = timeLeft % 60;
+            timerEl.textContent = `Verbleibende Zeit: ${min}:${sec < 10 ? "0" : ""}${sec}`;
+        }
+
+        function endExercise() {
+            inputEl.disabled = true;
+            feedbackEl.textContent = "⏱ Zeit vorbei! Training beendet.";
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Sonil's 10-Finger-System</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        #exercise {
+            font-size: 20px;
+            margin: 20px auto;
+            width: 80%;
+            text-align: left;
+            background-color: #111;
+            padding: 20px;
+            border-radius: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+        input, select, button {
+            font-size: 18px;
+            padding: 10px;
+            margin: 10px;
+        }
+        #userInput {
+            width: 80%;
+        }
+        #timer, #result {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Sonil's Website</h1>
+
+    <p>Wähle die Trainingszeit:</p>
+    <select id="timeSelect">
+        <option value="1">1 Minute</option>
+        <option value="2">2 Minuten</option>
+        <option value="3">3 Minuten</option>
+        <option value="4">4 Minuten</option>
+        <option value="5">5 Minuten</option>
+        <option value="6">6 Minuten</option>
+        <option value="7">7 Minuten</option>
+        <option value="8">8 Minuten</option>
+        <option value="9">9 Minuten</option>
+        <option value="10">10 Minuten</option>
+    </select>
+    <br>
+    <button onclick="startExercise()">Start Training</button>
+
+    <div id="timer"></div>
+    <div id="exercise"></div>
+    <input type="text" id="userInput" placeholder="Tippe hier..." disabled>
+    <div id="result"></div>
+
+    <script>
+        const exerciseEl = document.getElementById("exercise");
+        const inputEl = document.getElementById("userInput");
+        const timerEl = document.getElementById("timer");
+        const resultEl = document.getElementById("result");
+        const timeSelect = document.getElementById("timeSelect");
+
+        let totalTime = 0;
+        let timeLeft = 0;
+        let timer;
+        let correctChars = 0;
+        let wrongChars = 0;
+        let currentText = "";
+
+        // Funktion um zufälligen Text zu generieren
+        function generateText(length = 200) {
+            const chars = "abcdefghijklmnopqrstuvwxyzäöüß ";
+            let text = "";
+            for (let i = 0; i < length; i++) {
+                text += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return text;
+        }
+
+        // Start der Übung
+        function startExercise() {
+            const minutes = parseInt(timeSelect.value);
+            totalTime = minutes * 60;
+            timeLeft = totalTime;
+            correctChars = 0;
+            wrongChars = 0;
+            currentText = generateText(500); // Anfangstext
+            exerciseEl.textContent = currentText;
+            inputEl.value = "";
+            inputEl.disabled = false;
+            inputEl.focus();
+            resultEl.textContent = "";
+            updateTimer();
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    endExercise();
+                }
+            }, 1000);
+        }
+
+        // Timeranzeige
+        function updateTimer() {
+            const min = Math.floor(timeLeft / 60);
+            const sec = timeLeft % 60;
+            timerEl.textContent = `Verbleibende Zeit: ${min}:${sec < 10 ? "0" : ""}${sec}`;
+        }
+
+        // Eingabe überwachen
+        inputEl.addEventListener("input", function() {
+            const typed = inputEl.value;
+            const target = currentText;
+
+            // Neue Zeichen zählen
+            const lastChar = typed[typed.length - 1];
+            const targetChar = target[typed.length - 1];
+
+            if (lastChar === targetChar) {
+                correctChars++;
+            } else {
+                wrongChars++;
+            }
+
+            // Text verlängern, falls am Ende
+            if (typed.length >= target.length) {
+                const extraText = generateText(200);
+                currentText += extraText;
+                exerciseEl.textContent = currentText;
+            }
+        });
+
+        // Ende der Übung
+        function endExercise() {
+            inputEl.disabled = true;
+            const minutes = totalTime / 60;
+            const wpm = Math.round((correctChars / 5) / minutes);
+            resultEl.innerHTML = `⏱ Zeit vorbei!<br>Speed: ${wpm} WPM<br>Richtig: ${correctChars}<br>Fehler: ${wrongChars}`;
+        }
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Sonil's 10-Finger-System</title>
+<style>
+    body {
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 50px;
+    }
+    h1 { font-size: 48px; margin-bottom: 20px; }
+    #exercise {
+        font-size: 20px;
+        margin: 20px auto;
+        width: 80%;
+        text-align: left;
+        background-color: #111;
+        padding: 20px;
+        border-radius: 10px;
+        height: 200px;
+        overflow-y: hidden;
+        white-space: pre-wrap;
+    }
+    input, select, button {
+        font-size: 18px;
+        padding: 10px;
+        margin: 10px;
+    }
+    #userInput { width: 80%; }
+    #timer, #result { font-size: 24px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Welcome to Sonil's Website</h1>
+
+<p>Wähle die Trainingszeit:</p>
+<select id="timeSelect">
+    <option value="1">1 Minute</option>
+    <option value="2">2 Minuten</option>
+    <option value="3">3 Minuten</option>
+    <option value="4">4 Minuten</option>
+    <option value="5">5 Minuten</option>
+    <option value="6">6 Minuten</option>
+    <option value="7">7 Minuten</option>
+    <option value="8">8 Minuten</option>
+    <option value="9">9 Minuten</option>
+    <option value="10">10 Minuten</option>
+</select>
+<br>
+<button onclick="startExercise()">Start Training</button>
+
+<div id="timer"></div>
+<div id="exercise"></div>
+<input type="text" id="userInput" placeholder="Tippe hier..." disabled>
+<div id="result"></div>
+
+<script>
+const exerciseEl = document.getElementById("exercise");
+const inputEl = document.getElementById("userInput");
+const timerEl = document.getElementById("timer");
+const resultEl = document.getElementById("result");
+const timeSelect = document.getElementById("timeSelect");
+
+let totalTime = 0, timeLeft = 0, timer;
+let correctChars = 0, wrongChars = 0;
+let fullText = "", windowSize = 200;
+
+// Zufälliger Textgenerator
+function generateText(length = 200) {
+    const chars = "abcdefghijklmnopqrstuvwxyzäöüß ";
+    let text = "";
+    for (let i = 0; i < length; i++) {
+        text += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return text;
+}
+
+// Start Training
+function startExercise() {
+    const minutes = parseInt(timeSelect.value);
+    totalTime = minutes * 60;
+    timeLeft = totalTime;
+    correctChars = 0;
+    wrongChars = 0;
+    fullText = generateText(1000); // Anfangstext
+    exerciseEl.textContent = fullText.slice(0, windowSize);
+    inputEl.value = "";
+    inputEl.disabled = false;
+    inputEl.focus();
+    resultEl.textContent = "";
+    updateTimer();
+    clearInterval(timer);
+    timer = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            endExercise();
+        }
+    }, 1000);
+}
+
+// Timer aktualisieren
+function updateTimer() {
+    const min = Math.floor(timeLeft / 60);
+    const sec = timeLeft % 60;
+    timerEl.textContent = `Verbleibende Zeit: ${min}:${sec < 10 ? "0" : ""}${sec}`;
+}
+
+// Eingabe überwachen
+inputEl.addEventListener("input", function() {
+    const typed = inputEl.value;
+    const target = fullText.slice(0, typed.length);
+
+    if (typed === target) {
+        correctChars = typed.length;
+        wrongChars = typed.length - correctChars;
+    } else {
+        let correct = 0;
+        for (let i = 0; i < typed.length; i++) {
+            if (typed[i] === fullText[i]) correct++;
+        }
+        correctChars = correct;
+        wrongChars = typed.length - correct;
+    }
+
+    // Rolling Window: Zeige nur die nächsten 200 Zeichen
+    if (typed.length > windowSize) {
+        exerciseEl.textContent = fullText.slice(typed.length, typed.length + windowSize);
+    } else {
+        exerciseEl.textContent = fullText.slice(0, windowSize);
+    }
+
+    // Text nach Bedarf verlängern
+    if (fullText.length - typed.length < windowSize) {
+        fullText += generateText(200);
+    }
+});
+
+// Ende der Übung
+function endExercise() {
+    inputEl.disabled = true;
+    const minutes = totalTime / 60;
+    const wpm = Math.round((correctChars / 5) / minutes);
+    resultEl.innerHTML = `⏱ Zeit vorbei!<br>Speed: ${wpm} WPM<br>Richtig: ${correctChars}<br>Fehler: ${wrongChars}`;
+}
+</script>
+</body>
+</html>
+
